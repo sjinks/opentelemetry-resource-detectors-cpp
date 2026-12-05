@@ -164,7 +164,7 @@ DWORD getppid(DWORD pid)
 
     bool has_uids = true;
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
     uid_t ruid = getuid();
     uid_t euid = geteuid();
 
