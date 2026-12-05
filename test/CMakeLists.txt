@@ -39,7 +39,8 @@ set_target_properties(
 include(GoogleTest)
 if(NOT CMAKE_CROSSCOMPILING)
     gtest_discover_tests(test_string_utils)
-    gtest_discover_tests(test_container_utils)
+    # Test discovery can exceed the default five-second timeout on Windows CI.
+    gtest_discover_tests(test_container_utils DISCOVERY_TIMEOUT 60)
     gtest_discover_tests(test_os_utils)
     gtest_discover_tests(test_process_utils)
 endif()
