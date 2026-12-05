@@ -132,7 +132,8 @@ std::string username_by_uid(uid_t uid)
 
     std::string buf(static_cast<std::size_t>(bufsize), '\0');
     passwd pwd{};
-    passwd* result = nullptr;
+    // getpwuid_r requires a non-const passwd pointer as its output parameter.
+    passwd* result = nullptr;  // NOLINT(misc-const-correctness)
     const int rc   = getpwuid_r(uid, &pwd, buf.data(), static_cast<std::size_t>(bufsize), &result);
 
     if (result != nullptr && rc == 0) {  // NOSONAR
